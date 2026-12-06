@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUZZA BET 100 - VIP Sports Slips</title>
+<style>
+  :root {
+    --bg-dark: #070B18;
+    --bg-card: #111827;
+    --accent-yellow: #FFD400;
+    --accent-green: #25D366;
+    --accent-purple: #7C3AED;
+    --text-main: #FFFFFF;
+    --text-muted: #9CA3AF;
+    --border-color: #1F2937;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg-dark); color: var(--text-main); line-height: 1.5; }
+
+  /* Header */
+  header {
+    background: #FFFFFF;
+    color: #000000;
+    padding: 12px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .logo { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; display: flex; align-items: center; gap: 5px; }
+  .logo i { font-style: normal; background: #000; color: var(--accent-yellow); padding: 3px 8px; border-radius: 6px; }
+  
+  .search {
+    flex: 1;
+    display: flex;
+    background: #F0F2F5;
+    border-radius: 25px;
+    overflow: hidden;
+    min-width: 180px;
+    border: 1px solid #E5E7EB;
+  }
+  .search input { flex: 1; border: none; padding: 10px 15px; outline: none; background: transparent; font-size: 14px; color: #000; }
+  .search button { background: #000; color: var(--accent-yellow); border: none; padding: 0 16px; font-weight: 700; cursor: pointer; }
+
+  .header-actions { display: flex; gap: 8px; }
+  .btn { border: none; padding: 10px 16px; border-radius: 25px; font-weight: 800; cursor: pointer; font-size: 13px; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-wa { background: var(--accent-green); color: #fff; }
+  .btn-admin { background: var(--accent-purple); color: #fff; }
+
+  /* Hero Banner */
+  .hero {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #1E1B4B 0%, #0F172A 100%);
+    border: 1px solid #312E81;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 28px; font-weight: 900; margin-bottom: 8px; color: var(--accent-yellow); }
+  .hero p { color: var(--text-muted); font-size: 15px; max-width: 600px; margin: 0 auto 18px; }
+  .stats-bar { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+  .stat-item span { color: var(--accent-green); font-size: 16px; }
+
+  /* Sport Filter Tabs */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 15px 50px; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 10px; }
+  .tab {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active, .tab:hover { background: var(--accent-yellow); color: #000; border-color: var(--accent-yellow); }
+
+  /* Slips Grid */
+  .slips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+
+  .slip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.2s;
+  }
+  .slip-card:hover { border-color: #374151; transform: translateY(-2px); }
+
+  .slip-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .sport-badge { background: rgba(255, 212, 0, 0.15); color: var(--accent-yellow); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+  .status-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+  .status-vip { background: rgba(124, 58, 237, 0.2); color: #A78BFA; }
+  .status-free { background: rgba(37, 211, 102, 0.2); color: var(--accent-green); }
+
+  .slip-title { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+
+  .odds-box {
+    background: #0B101D;
+    border: 1px dashed #374151;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .odds-col small { display: block; color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
+  .odds-col strong { font-size: 18px; color: var(--accent-yellow); }
+  .odds-col strong.price { color: var(--accent-green); }
+
+  /* Locked vs Unlocked Content */
+  .slip-content {
+    background: #090D16;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    position: relative;
+    min-height: 85px;
+  }
+  .locked-blur {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  .lock-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 11, 24, 0.65);
+    border-radius: 8px;
+    text-align: center;
+    padding: 10px;
+  }
+  .lock-overlay span { font-weight: 800; font-size: 13px; color: #fff; }
+  .booking-code-box {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: rgba(37, 211, 102, 0.15);
+    border: 1px solid var(--accent-green);
+    border-radius: 6px;
+    color: var(--accent-green);
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .copy-btn {
+    background: var(--accent-green);
+    color: #000;
+    border: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .card-actions { display: flex; gap: 8px; }
+  .btn-unlock { flex: 1; background: var(--accent-yellow); color: #000; justify-content: center; font-size: 14px; }
+  .btn-delete { background: #DC2626; color: #fff; padding: 10px 12px; }
+
+  /* Modals */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-y: auto;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid #374151;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 460px;
+    padding: 22px;
+    position: relative;
+    margin: auto;
+  }
+  .close-modal { position: absolute; top: 15px; right: 18px; background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+  .modal-box h2 { margin-bottom: 12px; font-size: 20px; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    background: #070B18;
+    color: #fff;
+    font-size: 14px;
+  }
+  .panel-tabs { display: flex; gap: 8px; margin-bottom: 15px; border-bottom: 1px solid #374151; padding-bottom: 10px; }
+  .panel-tab { flex: 1; padding: 8px; border-radius: 8px; border: none; background: #070B18; color: var(--text-muted); font-weight: 700; cursor: pointer; font-size: 13px; }
+  .panel-tab.active { background: var(--accent-purple); color: #fff; }
+  .pay-instructions {
+    background: #070B18;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    border-left: 3px solid var(--accent-yellow);
+  }
+  .loader { text-align: center; padding: 40px; color: var(--accent-yellow); font-weight: 700; grid-column: 1/-1; }
+
+  footer { text-align: center; padding: 25px 15px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border-color); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GUZZA BET <i>100</i></div>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search sport, league, or odds..." onkeyup="renderSlips()">
+    <button onclick="renderSlips()">Search</button>
+  </div>
+  <div class="header-actions">
+    <a id="headerWaBtn" href="https://wa.me." target="_blank" class="btn btn-wa">
+      WhatsApp VIP
+    </a>
+    <button class="btn btn-admin" onclick="openAdminModal()">Admin</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>GUZZA BET 100 — DAILY VIP SLIPS</h1>
+  <p>Verified high-odds predictions and instant booking codes for Football, Basketball, and Tennis.</p>
+  <div class="stats-bar">
+    <div class="stat-item">Win Rate: <span>92%</span></div>
+    <div class="stat-item">Active VIPs: <span>1,400+</span></div>
+    <div class="stat-item">Support: <span>+256 770 394520</span></div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="tabs" id="sportTabs">
+    <button class="tab active" onclick="filterSport('All', this)">All Slips</button>
+    <button class="tab" onclick="filterSport('Football', this)">Football</button>
+    <button class="tab" onclick="filterSport('Basketball', this)">Basketball</button>
+    <button class="tab" onclick="filterSport('Tennis', this)">Tennis</button>
+    <button class="tab" onclick="filterSport('Free', this)">Free Daily</button>
+  </div>
+
+  <div class="slips-grid" id="slipsGrid">
+    <div class="loader">Loading today's slips...</div>
+  </div>
+</div>
+
+<!-- Unlock VIP Modal -->
+<div class="modal" id="unlockModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('unlockModal')">&times;</button>
+    <h2 id="unlockTitle">Unlock VIP Slip</h2>
+    
+    <div class="pay-instructions">
+ ```javascript
+const WHATSAPP_NUMBER = "256770394520";
+const ADMIN_PASSWORD = "admin100";
+
+const defaultSlips = [
+  {
+    id: 1,
+    title: "Midnight Sure Banker",
+    sport: "Football",
+    type: "Free",
+    price: "FREE",
+    odds: "3.45",
+    matches: "Man City vs Everton - Home Win\nBayern Munich vs Augsburg - Over 2.5 Goals",
+    code: "GB100FREE",
+    pin: ""
+  },
+  {
+    id: 2,
+    title: "VIP Correct Score & 20+ Odds",
+    sport: "Football",
+    type: "VIP",
+    price: "UGX 15,000",
+    odds: "24.80",
+    matches: "Inter Milan vs Napoli - GG & Over 2.5\nBarcelona vs Villarreal - Home Win & Over 1.5\nLiverpool vs West Ham - Home Win",
+    code: "VIP992XZ",
+    pin: "1001"
+  },
+  {
+    id: 3,
+    title: "NBA Night Lock",
+    sport: "Basketball",
+    type: "VIP",
+    price: "UGX 10,000",
+    odds: "11.20",
+    matches: "Lakers vs Celtics - Over 224.5 Points\nNuggets vs Suns - Nuggets ML",
+    code: "NBA774PL",
+    pin: "2002"
+  }
+];
+
+let slips = JSON.parse(localStorage.getItem("guzzaSlips")) || defaultSlips;
+let unlockedIds = JSON.parse(localStorage.getItem("guzzaUnlocked")) || [];
+let currentSport = "All";
+let selectedSlipId = null;
+let isAdmin = false;
+
+function saveSlips() {
+  localStorage.setItem("guzzaSlips", JSON.stringify(slips));
+}
+
+function filterSport(sport, btnElement) {
+  currentSport = sport;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btnElement.classList.add("active");
+  renderSlips();
+}
+
+function renderSlips() {
+  const grid = document.getElementById("slipsGrid");
+  const query = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = slips.filter(s => {
+    const matchesSport = currentSport === "All" ||
+                         (currentSport === "Free" && s.type === "Free") ||
+                         s.sport === currentSport;
+    const matchesSearch = s.title.toLowerCase().includes(query) ||
+                          s.sport.toLowerCase().includes(query) ||
+                          s.odds.includes(query);
+    return matchesSport && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="loader">No slips found matching your filter.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(slip => {
+    const isUnlocked = slip.type === "Free" || unlockedIds.includes(slip.id) || isAdmin;
+    const formattedMatches = slip.matches.replace(/\n/g, "<br>");
+
+    return `
+      <div class="slip-card">
+        <div>
+          <div class="slip-top">
+            <span class="sport-badge">${slip.sport}</span>
+            <span class="status-badge ${slip.type === 'VIP' ? 'status-vip' : 'status-free'}">${slip.type}</span>
+          </div>
+          <div class="slip-title">${slip.title}</div>
+          <div class="odds-box">
+            <div class="odds-col">
+              <small>Total Odds</small>
+              <strong>${slip.odds}</strong>
+            </div>
+            <div class="odds-col" style="text-align:right;">
+              <small>Access Fee</small>
+              <strong class="price">${slip.price}</strong>
+            </div>
+          </div>
+
+          <div class="slip-content">
+            ${isUnlocked ? `
+              <div>${formattedMatches}</div>
+              <div class="booking-code-box">
+                <span>Code: ${slip.code}</span>
+                <button class="copy-btn" onclick="copyCode('${slip.code}')">Copy</button>
+              </div>
+            ` : `
+              <div class="locked-blur">
+                Team A vs Team B - Home Win<br>
+                Team C vs Team D - Over 2.5<br>
+                Booking Code: XXXXXX
+              </div>
+              <div class="lock-overlay">
+                <span>🔒 VIP Slip Locked</span>
+              </div>
+            `}
+          </div>
+        </div>
+
+        <div class="card-actions">
+          ${!isUnlocked ? `
+            <button class="btn btn-unlock" onclick="openUnlockModal(${slip.id})">Unlock Slip (${slip.price})</button>
+          ` : `
+            <button class="btn" style="flex:1; background:#1F2937; color:#25D366; justify-content:center;" disabled>✓ Unlocked</button>
+          `}
+          ${isAdmin ? `<button class="btn btn-delete" onclick="deleteSlip(${slip.id})">🗑</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function copyCode(code) {
+  navigator.clipboard.writeText(code);
+  alert("Booking code copied: " + code);
+}
+
+function openUnlockModal(id) {
+  selectedSlipId = id;
+  const slip = slips.find(s => s.id === id);
+  if (!slip) return;
+
+  document.getElementById("unlockTitle").innerText = "Unlock: " + slip.title;
+  document.getElementById("unlockPrice").innerText = slip.price;
+  document.getElementById("pinInput").value = "";
+
+  const msg = encodeURIComponent(`Hello Guzza Bet 100! I want to pay ${slip.price} to unlock "${slip.title}" (Odds: ${slip.odds}).`);
+  document.getElementById("modalWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+  document.getElementById("unlockModal").classList.add("open");
+}
+
+function verifyPin() {
+  const enteredPin = document.getElementById("pinInput").value.trim();
+  const slip = slips.find(s => s.id === selectedSlipId);
+
+  if (slip && enteredPin === slip.pin) {
+    unlockedIds.push(slip.id);
+    localStorage.setItem("guzzaUnlocked", JSON.stringify(unlockedIds));
+    closeModal("unlockModal");
+    renderSlips();
+    alert("Success! VIP Slip Unlocked.");
+  } else {
+    alert("Invalid PIN. Please message +256 770 394520 on WhatsApp after payment to get your PIN.");
+  }
+}
+
+function openAdminModal() {
+  document.getElementById("adminModal").classList.add("open");
+}
+
+function adminLogin() {
+  const pass = document.getElementById("adminPassInput").value;
+  if (pass === ADMIN_PASSWORD) {
+    isAdmin = true;
+    document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminDashboardView").style.display = "block";
+    renderSlips();
+  } else {
+    alert("Wrong Admin Password!");
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  document.getElementById("adminLoginView").style.display = "block";
+  document.getElementById("adminDashboardView").style.display = "none";
+  document.getElementById("adminPassInput").value = "";
+  closeModal("adminModal");
+  renderSlips();
+}
+
+function switchAdminTab(tab, btn) {
+  document.querySelectorAll(".panel-tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("adminAddTab").style.display = tab === "add" ? "block" : "none";
+  document.getElementById("adminManageTab").style.display = tab === "manage" ? "block" : "none";
+}
+
+function togglePriceField() {
+  const type = document.getElementById("slipType").value;
+  document.getElementById("priceGroup").style.display = type === "VIP" ? "block" : "none";
+  document.getElementById("pinGroup").style.display = type === "VIP" ? "block" : "none";
+}
+
+function addSlip() {
+  const title = document.getElementById("slipTitle").value.trim();
+  const sport = document.getElementById("slipSport").value;
+  const type = document.getElementById("slipType").value;
+  const price = type === "Free" ? "FREE" : document.getElementById("slipPrice").value.trim();
+  const odds = document.getElementById("slipOdds").value.trim();
+  const matches = document.getElementById("slipMatches").value.trim();
+  const code = document.getElementById("slipCode").value.trim();
+  const pin = document.getElementById("slipPin").value.trim();
+
+  if (!title || !odds || !matches || !code) {
+    alert("Please fill in Title, Odds, Matches, and Booking Code.");
+    return;
+  }
+
+  const newSlip = {
+    id: Date.now(),
+    title,
+    sport,
+    type,
+    price,
+    odds,
+    matches,
+    code,
+    pin
+  };
+
+  slips.unshift(newSlip);
+  saveSlips();
+  renderSlips();
+  closeModal("adminModal");
+
+  document.getElementById("slipTitle").value = "";
+  document.getElementById("slipOdds").value = "";
+  document.getElementById("slipMatches").value = "";
+  document.getElementById("slipCode").value = "";
+}
+
+function deleteSlip(id) {
+  if (confirm("Delete this slip?")) {
+    slips = slips.filter(s => s.id !== id);
+    saveSlips();
+    renderSlips();
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+renderSlips();
+              
